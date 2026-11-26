@@ -8,6 +8,7 @@ import { getPaymentInfo, isManual } from "@lib/constants"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import SkeletonCardDetails from "@modules/skeletons/components/skeleton-card-details"
 import { PaymentElement } from "@stripe/react-stripe-js"
+import { StripePaymentElementChangeEvent, StripePaymentElementOptions } from "@stripe/stripe-js"
 import PaymentTest from "../payment-test"
 import { StripeContext } from "../payment-wrapper/stripe-wrapper"
 
@@ -33,10 +34,12 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       value={paymentProviderId}
       disabled={disabled}
       className={clx(
-        "flex flex-col gap-y-2 text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+        "flex flex-col gap-y-3 text-small-regular cursor-pointer p-5 border rounded-lg mb-3 transition-all duration-200 bg-white hover:border-ui-border-interactive",
         {
-          "border-ui-border-interactive":
+          "border-2 border-ui-border-interactive shadow-sm ring-1 ring-ui-border-interactive/20":
             selectedPaymentOptionId === paymentProviderId,
+          "border-ui-border-base":
+            selectedPaymentOptionId !== paymentProviderId,
         }
       )}
     >
@@ -74,7 +77,44 @@ export const StripePaymentContainer = ({
   setError: (error: string | null) => void
   setPaymentComplete: (complete: boolean) => void
 }) => {
-  const stripeReady = useContext(StripeContext)
+  const { ready: stripeReady, cart } = useContext(StripeContext)
+
+  const address = cart?.shipping_address || cart?.billing_address
+
+  const paymentElementOptions: StripePaymentElementOptions = {
+    layout: {
+      type: "tabs",
+      defaultCollapsed: false,
+    },
+    fields: {
+      billingDetails: {
+        name: "never",
+        email: "never",
+        phone: "never",
+        address: {
+          country: "never",
+          postalCode: "auto",
+        },
+      },
+    },
+    defaultValues: {
+      billingDetails: {
+        name: address
+          ? `${address.first_name || ""} ${address.last_name || ""}`.trim()
+          : undefined,
+        email: cart?.email || undefined,
+        phone: address?.phone || undefined,
+        address: {
+          line1: address?.address_1 || undefined,
+          line2: address?.address_2 || undefined,
+          city: address?.city || undefined,
+          state: address?.province || undefined,
+          postal_code: address?.postal_code || undefined,
+          country: address?.country_code?.toUpperCase() || "CA",
+        },
+      },
+    },
+  }
 
   return (
     <PaymentContainer
@@ -84,13 +124,31 @@ export const StripePaymentContainer = ({
     >
       {selectedPaymentOptionId === paymentProviderId &&
         (stripeReady ? (
-          <div className="my-4 transition-all duration-150 ease-in-out">
-            <Text className="txt-medium-plus text-ui-fg-base mb-1">
-              Enter your payment details:
-            </Text>
+          <div className="pt-3 pb-1 border-t border-ui-border-subtle mt-3 transition-all duration-200">
+            <div className="flex items-center justify-between mb-3">
+              <Text className="txt-compact-small-plus text-ui-fg-base">
+                Card details
+              </Text>
+              <span className="flex items-center gap-x-1 text-ui-fg-muted text-[11px]">
+                <svg
+                  className="w-3.5 h-3.5 inline-block text-ui-fg-subtle"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
+                </svg>
+                Encrypted & Secure 256-bit SSL
+              </span>
+            </div>
             <PaymentElement
-              options={{ layout: "accordion" }}
-              onChange={(e) => {
+              options={paymentElementOptions}
+              onChange={(e: StripePaymentElementChangeEvent) => {
                 setError(null)
                 setPaymentComplete(e.complete)
               }}
