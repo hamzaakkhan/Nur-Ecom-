@@ -2,6 +2,19 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+:root {
+  --color-nur-blush: #FBF0F3;
+  --color-nur-blush-light: #FFF7F9;
+  --color-nur-rose: #E5989B;
+  --color-nur-ivory: #FDFBF7;
+  --color-nur-charcoal: #1C1917;
+}
+
+body {
+  background-color: #FDFBF7;
+  color: #1C1917;
+}
+
 @layer utilities {
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {

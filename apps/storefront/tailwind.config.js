@@ -20,6 +20,17 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        nur: {
+          blush: "#FBF0F3",
+          "blush-light": "#FFF7F9",
+          "blush-hover": "#F5E2E8",
+          rose: "#E5989B",
+          "rose-dark": "#B5828C",
+          ivory: "#FDFBF7",
+          charcoal: "#1C1917",
+          muted: "#6B6562",
+          border: "#F0E4E7",
+        },
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",
@@ -58,14 +69,15 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
+        serif: ["Cormorant Garamond", "Playfair Display", "Georgia", "serif"],
         sans: [
+          "Montserrat",
           "Inter",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
           "Helvetica Neue",
-          "Ubuntu",
           "sans-serif",
         ],
       },

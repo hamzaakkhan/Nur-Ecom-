@@ -20,11 +20,17 @@ export default async function Checkout() {
   const customer = await retrieveCustomer()
 
   return (
-    <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12">
-      <PaymentWrapper cart={cart}>
-        <CheckoutForm cart={cart} customer={customer} />
-      </PaymentWrapper>
-      <CheckoutSummary cart={cart} />
+    <div className="bg-[#FAFAF9] min-h-screen py-12">
+      <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-y-8 gap-x-12 large:gap-x-20">
+        <div className="bg-white border border-stone-200 rounded-lg p-6 small:p-8">
+          <PaymentWrapper cart={cart}>
+            <CheckoutForm cart={cart} customer={customer} />
+          </PaymentWrapper>
+        </div>
+        <div className="bg-white border border-stone-200 rounded-lg p-6 small:p-8 h-fit">
+          <CheckoutSummary cart={cart} />
+        </div>
+      </div>
     </div>
   )
 }

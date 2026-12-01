@@ -53,6 +53,7 @@ const PaymentWrapper: React.FC<PaymentWrapperProps> = ({ cart, children }) => {
         paymentSession={paymentSession}
         stripeKey={key}
         stripePromise={stripePromise}
+        cart={cart}
       >
         {children}
       </StripeWrapper>

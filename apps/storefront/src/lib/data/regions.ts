@@ -10,12 +10,11 @@ export const listRegions = async () => {
   }
 
   return await sdk.client
-    .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
-      method: "GET",
-      next,
-      cache: "force-cache",
-    })
-    .then(({ regions }) => regions)
+  .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
+    method: "GET",
+    cache: "no-store",
+  })
+  .then(({ regions }) => regions)
 }
 
 export const retrieveRegion = async (id: string) => {
