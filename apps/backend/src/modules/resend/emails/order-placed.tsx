@@ -1,18 +1,19 @@
 import React from "react"
-import { 
-  Text, 
-  Column, 
-  Container, 
-  Heading, 
-  Html, 
-  Img, 
-  Row, 
-  Section, 
-  Tailwind, 
-  Head, 
-  Preview, 
-  Body, 
-  Link, 
+import {
+  Text,
+  Column,
+  Container,
+  Heading,
+  Html,
+  Img,
+  Row,
+  Section,
+  Tailwind,
+  Head,
+  Preview,
+  Body,
+  Link,
+  Hr,
   render,
 } from "@react-email/components"
 import { BigNumberValue, CustomerDTO, OrderDTO } from "@medusajs/framework/types"
@@ -41,72 +42,191 @@ export function OrderPlacedEmailComponent({ order, email_banner }: OrderPlacedEm
     if (typeof price === "number") {
       return formatter.format(price)
     }
-
     if (typeof price === "string") {
       return formatter.format(parseFloat(price))
     }
-
     return price?.toString() || ""
   }
+
+  const firstName =
+    order.customer?.first_name ||
+    order.shipping_address?.first_name ||
+    "Valued Client"
+
+  const shippingAddress = order.shipping_address
+
+  const isPublicImageUrl = (url?: string | null): url is string => {
+    if (!url) return false
+    return (
+      (url.startsWith("https://") || url.startsWith("http://")) &&
+      !url.includes("localhost") &&
+      !url.includes("127.0.0.1")
+    )
+  }
+
+  const serifFont = "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+  const sansFont = "'Montserrat', 'Helvetica Neue', Arial, sans-serif"
 
   return React.createElement(
     Tailwind as any,
     null,
     React.createElement(
       Html as any,
-      { className: "font-sans bg-gray-100" },
+      { lang: "en" },
       React.createElement(Head as any, null),
-      React.createElement(Preview as any, null, "Thank you for your order"),
+      React.createElement(
+        Preview as any,
+        null,
+        `Order #${order.display_id} Confirmed — Thank you for shopping with NUR`
+      ),
       React.createElement(
         Body as any,
-        { className: "bg-white my-10 mx-auto w-full max-w-2xl" },
-        // Header
-        React.createElement(
-          Section as any,
-          { className: "bg-[#27272a] text-white px-6 py-4" },
-          React.createElement(
-            "svg",
-            {
-              width: "20",
-              height: "20",
-              viewBox: "0 0 20 20",
-              fill: "none",
-              xmlns: "http://www.w3.org/2000/svg",
-            },
-            React.createElement("path", {
-              d: "M16.2447 3.92183L12.1688 1.57686C10.8352 0.807712 9.20112 0.807712 7.86753 1.57686L3.77285 3.92183C2.45804 4.69098 1.63159 6.11673 1.63159 7.63627V12.345C1.63159 13.8833 2.45804 15.2903 3.77285 16.0594L7.84875 18.4231C9.18234 19.1923 10.8165 19.1923 12.15 18.4231L16.2259 16.0594C17.5595 15.2903 18.3672 13.8833 18.3672 12.345V7.63627C18.4048 6.11673 17.5783 4.69098 16.2447 3.92183ZM10.0088 14.1834C7.69849 14.1834 5.82019 12.3075 5.82019 10C5.82019 7.69255 7.69849 5.81657 10.0088 5.81657C12.3191 5.81657 14.2162 7.69255 14.2162 10C14.2162 12.3075 12.3379 14.1834 10.0088 14.1834Z",
-              fill: "currentColor",
-            })
-          )
-        ),
-        // Thank You Container
+        {
+          style: {
+            backgroundColor: "#FAFAF9",
+            fontFamily: sansFont,
+            margin: "0",
+            padding: "32px 16px",
+            color: "#1C1917",
+          },
+        },
         React.createElement(
           Container as any,
-          { className: "p-6" },
+          {
+            style: {
+              backgroundColor: "#FFFFFF",
+              maxWidth: "600px",
+              margin: "0 auto",
+              border: "1px solid #E7E5E4",
+            },
+          },
+          // Brand Header
           React.createElement(
-            Heading as any,
-            { className: "text-2xl font-bold text-center text-gray-800" },
-            `Thank you for your order, ${order.customer?.first_name || order.shipping_address?.first_name || "Valued Customer"}`
-          ),
-          React.createElement(
-            Text as any,
-            { className: "text-center text-gray-600 mt-2" },
-            "We're processing your order and will notify you when it ships."
-          )
-        ),
-        // Promotional Banner
-        shouldDisplayBanner
-          ? React.createElement(
-              Container as any,
+            Section as any,
+            {
+              style: {
+                backgroundColor: "#1C1917",
+                padding: "32px 40px",
+                textAlign: "center" as const,
+              },
+            },
+            React.createElement(
+              Text as any,
               {
-                className: "mb-4 rounded-lg p-7",
                 style: {
-                  background: "linear-gradient(to right, #3b82f6, #4f46e5)",
+                  fontFamily: serifFont,
+                  fontSize: "28px",
+                  fontWeight: "600",
+                  letterSpacing: "0.35em",
+                  color: "#FFFFFF",
+                  margin: "0",
+                  textTransform: "uppercase" as const,
                 },
               },
-              React.createElement(
+              "NUR"
+            ),
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontFamily: sansFont,
+                  fontSize: "10px",
+                  letterSpacing: "0.25em",
+                  color: "#D6D3D1",
+                  margin: "6px 0 0 0",
+                  textTransform: "uppercase" as const,
+                },
+              },
+              "ATELIER & READY-TO-WEAR"
+            )
+          ),
+
+          // Gold Accent Line
+          React.createElement(Section as any, {
+            style: {
+              height: "2px",
+              backgroundColor: "#A16207",
+              width: "100%",
+            },
+          }),
+
+          // Confirmation Hero
+          React.createElement(
+            Section as any,
+            {
+              style: {
+                padding: "40px 40px 28px 40px",
+                textAlign: "center" as const,
+              },
+            },
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontSize: "11px",
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase" as const,
+                  color: "#A16207",
+                  fontWeight: "600",
+                  margin: "0 0 12px 0",
+                },
+              },
+              "Order Confirmed"
+            ),
+            React.createElement(
+              Heading as any,
+              {
+                style: {
+                  fontFamily: serifFont,
+                  fontSize: "30px",
+                  fontWeight: "500",
+                  color: "#1C1917",
+                  margin: "0 0 12px 0",
+                  lineHeight: "1.25",
+                },
+              },
+              `Thank you, ${firstName}`
+            ),
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontSize: "14px",
+                  lineHeight: "1.6",
+                  color: "#57534E",
+                  margin: "0 auto",
+                  maxWidth: "420px",
+                },
+              },
+              "We have received your order and our atelier is preparing your pieces with care. You will receive a shipping confirmation as soon as your parcel is on its way."
+            ),
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontSize: "12px",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase" as const,
+                  color: "#78716C",
+                  margin: "20px 0 0 0",
+                },
+              },
+              `Order No. #${order.display_id}`
+            )
+          ),
+
+          // Optional Promotional Banner
+          shouldDisplayBanner
+            ? React.createElement(
                 Section as any,
-                null,
+                {
+                  style: {
+                    margin: "0 40px 28px 40px",
+                    padding: "20px 24px",
+                    backgroundColor: "#F5F5F4",
+                    borderLeft: "3px solid #A16207",
+                  },
+                },
                 React.createElement(
                   Row as any,
                   null,
@@ -114,13 +234,27 @@ export function OrderPlacedEmailComponent({ order, email_banner }: OrderPlacedEm
                     Column as any,
                     { align: "left" },
                     React.createElement(
-                      Heading as any,
-                      { className: "text-white text-xl font-semibold" },
+                      Text as any,
+                      {
+                        style: {
+                          fontFamily: serifFont,
+                          fontSize: "18px",
+                          fontWeight: "600",
+                          color: "#1C1917",
+                          margin: "0 0 4px 0",
+                        },
+                      },
                       email_banner.title
                     ),
                     React.createElement(
                       Text as any,
-                      { className: "text-white mt-2" },
+                      {
+                        style: {
+                          fontSize: "13px",
+                          color: "#57534E",
+                          margin: "0",
+                        },
+                      },
                       email_banner.body
                     )
                   ),
@@ -131,101 +265,205 @@ export function OrderPlacedEmailComponent({ order, email_banner }: OrderPlacedEm
                       Link as any,
                       {
                         href: email_banner.url,
-                        className: "font-semibold px-2 text-white underline",
+                        style: {
+                          fontSize: "11px",
+                          letterSpacing: "0.15em",
+                          textTransform: "uppercase" as const,
+                          color: "#1C1917",
+                          fontWeight: "600",
+                          textDecoration: "underline",
+                        },
                       },
-                      "Shop Now"
+                      "Explore"
                     )
                   )
                 )
               )
-            )
-          : null,
-        // Items Container
-        React.createElement(
-          Container as any,
-          { className: "px-6" },
+            : null,
+
+          React.createElement(Hr as any, {
+            style: {
+              borderColor: "#E7E5E4",
+              margin: "0 40px",
+            },
+          }),
+
+          // Order Items
           React.createElement(
-            Heading as any,
-            { className: "text-xl font-semibold text-gray-800 mb-4" },
-            "Your Items"
-          ),
-          React.createElement(
-            Row as any,
-            null,
+            Section as any,
+            {
+              style: {
+                padding: "28px 40px 12px 40px",
+              },
+            },
             React.createElement(
-              Column as any,
-              null,
-              React.createElement(
-                Text as any,
-                { className: "text-sm m-0 my-2 text-gray-500" },
-                `Order ID: #${order.display_id}`
-              )
-            )
-          ),
-          order.items?.map((item) =>
-            React.createElement(
-              Section as any,
-              { key: item.id, className: "border-b border-gray-200 py-4" },
+              Text as any,
+              {
+                style: {
+                  fontSize: "11px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase" as const,
+                  color: "#78716C",
+                  fontWeight: "600",
+                  margin: "0 0 16px 0",
+                },
+              },
+              "Your Selection"
+            ),
+            order.items?.map((item) =>
               React.createElement(
                 Row as any,
-                null,
+                {
+                  key: item.id,
+                  style: {
+                    paddingBottom: "20px",
+                    marginBottom: "20px",
+                    borderBottom: "1px solid #F5F5F4",
+                  },
+                },
                 React.createElement(
                   Column as any,
-                  { className: "w-1/3" },
-                  item.thumbnail
+                  {
+                    style: {
+                      width: "96px",
+                      verticalAlign: "top",
+                    },
+                  },
+                  isPublicImageUrl(item.thumbnail)
                     ? React.createElement(Img as any, {
                         src: item.thumbnail,
-                        alt: item.product_title ?? "",
-                        className: "rounded-lg",
-                        width: "100%",
+                        alt: item.product_title ?? "Product",
+                        width: "96",
+                        height: "120",
+                        style: {
+                          width: "96px",
+                          height: "120px",
+                          objectFit: "cover" as const,
+                          borderRadius: "4px",
+                          display: "block",
+                          backgroundColor: "#F5F5F4",
+                          border: "1px solid #E7E5E4",
+                        },
                       })
-                    : null
+                    : React.createElement(
+                        "div",
+                        {
+                          style: {
+                            width: "96px",
+                            height: "120px",
+                            backgroundColor: "#F5F5F4",
+                            borderRadius: "4px",
+                            border: "1px solid #E7E5E4",
+                            textAlign: "center" as const,
+                            lineHeight: "120px",
+                            fontFamily: serifFont,
+                            fontSize: "14px",
+                            letterSpacing: "0.25em",
+                            color: "#A8A29E",
+                          },
+                        },
+                        "NUR"
+                      )
                 ),
                 React.createElement(
                   Column as any,
-                  { className: "w-2/3 pl-4" },
+                  {
+                    style: {
+                      paddingLeft: "20px",
+                      verticalAlign: "top",
+                    },
+                  },
                   React.createElement(
                     Text as any,
-                    { className: "text-lg font-semibold text-gray-800" },
+                    {
+                      style: {
+                        fontFamily: serifFont,
+                        fontSize: "18px",
+                        fontWeight: "600",
+                        color: "#1C1917",
+                        margin: "0 0 4px 0",
+                      },
+                    },
                     item.product_title
                   ),
+                  item.variant_title
+                    ? React.createElement(
+                        Text as any,
+                        {
+                          style: {
+                            fontSize: "12px",
+                            color: "#78716C",
+                            margin: "0 0 4px 0",
+                            letterSpacing: "0.04em",
+                          },
+                        },
+                        `Size / Option: ${item.variant_title}`
+                      )
+                    : null,
                   React.createElement(
                     Text as any,
-                    { className: "text-gray-600" },
-                    item.variant_title
-                  ),
+                    {
+                      style: {
+                        fontSize: "12px",
+                        color: "#78716C",
+                        margin: "0",
+                      },
+                    },
+                    `Qty: ${item.quantity}`
+                  )
+                ),
+                React.createElement(
+                  Column as any,
+                  {
+                    align: "right",
+                    style: {
+                      verticalAlign: "top",
+                      width: "100px",
+                    },
+                  },
                   React.createElement(
                     Text as any,
-                    { className: "text-gray-800 mt-2 font-bold" },
+                    {
+                      style: {
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        color: "#1C1917",
+                        margin: "0",
+                      },
+                    },
                     formatPrice(item.total)
                   )
                 )
               )
             )
           ),
+
           // Order Summary
           React.createElement(
             Section as any,
-            { className: "mt-8" },
-            React.createElement(
-              Heading as any,
-              { className: "text-xl font-semibold text-gray-800 mb-4" },
-              "Order Summary"
-            ),
+            {
+              style: {
+                padding: "8px 40px 28px 40px",
+              },
+            },
             React.createElement(
               Row as any,
-              { className: "text-gray-600" },
+              { style: { marginBottom: "8px" } },
               React.createElement(
                 Column as any,
-                { className: "w-1/2" },
-                React.createElement(Text as any, { className: "m-0" }, "Subtotal")
+                { style: { width: "50%" } },
+                React.createElement(
+                  Text as any,
+                  { style: { fontSize: "13px", color: "#57534E", margin: "0" } },
+                  "Subtotal"
+                )
               ),
               React.createElement(
                 Column as any,
-                { className: "w-1/2 text-right" },
+                { align: "right", style: { width: "50%" } },
                 React.createElement(
                   Text as any,
-                  { className: "m-0" },
+                  { style: { fontSize: "13px", color: "#1C1917", margin: "0" } },
                   formatPrice(order.item_total)
                 )
               )
@@ -233,18 +471,22 @@ export function OrderPlacedEmailComponent({ order, email_banner }: OrderPlacedEm
             order.shipping_methods?.map((method) =>
               React.createElement(
                 Row as any,
-                { key: method.id, className: "text-gray-600" },
+                { key: method.id, style: { marginBottom: "8px" } },
                 React.createElement(
                   Column as any,
-                  { className: "w-1/2" },
-                  React.createElement(Text as any, { className: "m-0" }, method.name)
+                  { style: { width: "50%" } },
+                  React.createElement(
+                    Text as any,
+                    { style: { fontSize: "13px", color: "#57534E", margin: "0" } },
+                    method.name || "Shipping"
+                  )
                 ),
                 React.createElement(
                   Column as any,
-                  { className: "w-1/2 text-right" },
+                  { align: "right", style: { width: "50%" } },
                   React.createElement(
                     Text as any,
-                    { className: "m-0" },
+                    { style: { fontSize: "13px", color: "#1C1917", margin: "0" } },
                     formatPrice(method.total)
                   )
                 )
@@ -252,56 +494,162 @@ export function OrderPlacedEmailComponent({ order, email_banner }: OrderPlacedEm
             ),
             React.createElement(
               Row as any,
-              { className: "text-gray-600" },
+              { style: { marginBottom: "16px" } },
               React.createElement(
                 Column as any,
-                { className: "w-1/2" },
-                React.createElement(Text as any, { className: "m-0" }, "Tax")
+                { style: { width: "50%" } },
+                React.createElement(
+                  Text as any,
+                  { style: { fontSize: "13px", color: "#57534E", margin: "0" } },
+                  "Estimated Tax"
+                )
               ),
               React.createElement(
                 Column as any,
-                { className: "w-1/2 text-right" },
+                { align: "right", style: { width: "50%" } },
                 React.createElement(
                   Text as any,
-                  { className: "m-0" },
+                  { style: { fontSize: "13px", color: "#1C1917", margin: "0" } },
                   formatPrice(order.tax_total || 0)
                 )
               )
             ),
+            React.createElement(Hr as any, {
+              style: { borderColor: "#E7E5E4", margin: "0 0 16px 0" },
+            }),
             React.createElement(
               Row as any,
-              { className: "border-t border-gray-200 mt-4 text-gray-800 font-bold" },
+              null,
               React.createElement(
                 Column as any,
-                { className: "w-1/2" },
-                React.createElement(Text as any, null, "Total")
+                { style: { width: "50%" } },
+                React.createElement(
+                  Text as any,
+                  {
+                    style: {
+                      fontSize: "14px",
+                      fontWeight: "600",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase" as const,
+                      color: "#1C1917",
+                      margin: "0",
+                    },
+                  },
+                  "Total"
+                )
               ),
               React.createElement(
                 Column as any,
-                { className: "w-1/2 text-right" },
-                React.createElement(Text as any, null, formatPrice(order.total))
+                { align: "right", style: { width: "50%" } },
+                React.createElement(
+                  Text as any,
+                  {
+                    style: {
+                      fontFamily: serifFont,
+                      fontSize: "20px",
+                      fontWeight: "600",
+                      color: "#1C1917",
+                      margin: "0",
+                    },
+                  },
+                  formatPrice(order.total)
+                )
               )
             )
-          )
-        ),
-        // Footer
-        React.createElement(
-          Section as any,
-          { className: "bg-gray-50 p-6 mt-10" },
-          React.createElement(
-            Text as any,
-            { className: "text-center text-gray-500 text-sm" },
-            "If you have any questions, reply to this email."
           ),
+
+          // Shipping Address
+          shippingAddress
+            ? React.createElement(
+                Section as any,
+                {
+                  style: {
+                    backgroundColor: "#FAFAF9",
+                    padding: "24px 40px",
+                    borderTop: "1px solid #E7E5E4",
+                  },
+                },
+                React.createElement(
+                  Text as any,
+                  {
+                    style: {
+                      fontSize: "11px",
+                      letterSpacing: "0.18em",
+                      textTransform: "uppercase" as const,
+                      color: "#78716C",
+                      fontWeight: "600",
+                      margin: "0 0 8px 0",
+                    },
+                  },
+                  "Shipping Destination"
+                ),
+                React.createElement(
+                  Text as any,
+                  {
+                    style: {
+                      fontSize: "13px",
+                      lineHeight: "1.6",
+                      color: "#44403C",
+                      margin: "0",
+                    },
+                  },
+                  `${shippingAddress.first_name || ""} ${shippingAddress.last_name || ""}`.trim(),
+                  React.createElement("br", null),
+                  shippingAddress.address_1 || "",
+                  shippingAddress.address_2 ? `, ${shippingAddress.address_2}` : "",
+                  React.createElement("br", null),
+                  `${shippingAddress.city || ""}${shippingAddress.province ? `, ${shippingAddress.province}` : ""} ${shippingAddress.postal_code || ""}`.trim(),
+                  React.createElement("br", null),
+                  (shippingAddress.country_code || "").toUpperCase()
+                )
+              )
+            : null,
+
+          // Footer
           React.createElement(
-            Text as any,
-            { className: "text-center text-gray-500 text-sm" },
-            `Order Reference: ${order.id}`
-          ),
-          React.createElement(
-            Text as any,
-            { className: "text-center text-gray-400 text-xs mt-4" },
-            `© ${new Date().getFullYear()} All rights reserved.`
+            Section as any,
+            {
+              style: {
+                backgroundColor: "#1C1917",
+                padding: "28px 40px",
+                textAlign: "center" as const,
+              },
+            },
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontSize: "12px",
+                  color: "#D6D3D1",
+                  margin: "0 0 8px 0",
+                },
+              },
+              "Questions about your order? Simply reply to this email to reach our concierge."
+            ),
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontSize: "11px",
+                  color: "#78716C",
+                  margin: "0 0 12px 0",
+                },
+              },
+              `Reference: ${order.id}`
+            ),
+            React.createElement(
+              Text as any,
+              {
+                style: {
+                  fontSize: "10px",
+                  letterSpacing: "0.15em",
+                  textTransform: "uppercase" as const,
+                  color: "#78716C",
+                  margin: "0",
+                },
+              },
+              `© ${new Date().getFullYear()} NUR. All rights reserved.`
+            )
           )
         )
       )

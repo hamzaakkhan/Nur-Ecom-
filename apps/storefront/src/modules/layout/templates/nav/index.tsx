@@ -7,7 +7,6 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import CartButton from "@modules/layout/components/cart-button"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
-import AnnouncementBar from "@modules/layout/components/announcement-bar"
 import { User, ShoppingBag } from "lucide-react"
 
 export default async function Nav() {
@@ -19,8 +18,6 @@ export default async function Nav() {
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group font-sans">
-      <AnnouncementBar />
-
       <header className="relative bg-nur-ivory/95 backdrop-blur-md border-b border-nur-border duration-200 transition-colors">
         <nav className="content-container flex items-center justify-between w-full h-20 text-xs tracking-wider">
           {/* Mobile hamburger menu & left categories on desktop */}
